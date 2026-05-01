@@ -1,0 +1,16 @@
+{
+  "name": "ats-resume-builder",
+  "version": "1.0.0",
+  "description": "A local browser app that accepts a PDF resume, extracts text in the browser, and converts it into a clean ATS-oriented resume layout.",
+  "main": "app.js",
+  "scripts": {
+    "start": "python -m http.server 5173 --bind 127.0.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "pdfjs-dist": "^5.7.284"
+  }
+}

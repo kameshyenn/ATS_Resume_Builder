@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ATS Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" type="module" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="panel controls" aria-label="Resume input and settings">
+          <div class="brand">
+            <div>
+              <h1>Free ATS Resume Builder</h1>
+            </div>
+            <span class="score" id="scoreBadge">0</span>
+          </div>
+
+          <label class="dropzone" for="pdfInput" id="dropzone">
+            <input id="pdfInput" type="file" accept="application/pdf,.pdf">
+            <span class="drop-title">Upload PDF resume</span>
+            <span class="drop-meta" id="fileMeta">PDF text is processed in your browser.</span>
+          </label>
+
+          <div class="field-group">
+            <label for="jobTitle">Target role</label>
+            <input id="jobTitle" type="text" placeholder="e.g. Data Analyst">
+          </div>
+
+          <div class="field-group">
+            <label for="keywords">Target keywords</label>
+            <textarea id="keywords" rows="4" placeholder="SQL, Excel, Power BI, stakeholder reporting"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="templateSelect">Resume template</label>
+            <select id="templateSelect" disabled>
+              <option value="classic">Classic ATS</option>
+              <option value="executive">Executive Brief</option>
+              <option value="technical">Technical Architect</option>
+              <option value="compact">Compact Recruiter</option>
+            </select>
+            <span class="field-hint" id="templateHint">Templates unlock after resume content is added.</span>
+          </div>
+
+          <div class="actions">
+            <button id="convertBtn" type="button">Convert</button>
+            <button id="clearBtn" class="secondary" type="button">Clear</button>
+          </div>
+
+          <div class="status" id="status">Ready for a PDF.</div>
+
+          <div class="checks">
+            <h2>ATS and logic checks</h2>
+            <ul id="checkList"></ul>
+          </div>
+        </aside>
+
+        <section class="editor" aria-label="Resume editor">
+          <nav class="tabs" aria-label="Editor tabs">
+            <button class="tab active" data-tab="builder" type="button">Builder</button>
+            <button class="tab" data-tab="source" type="button">Extracted Text</button>
+          </nav>
+
+          <div class="tab-panel active" id="builderPanel">
+            <div class="toolbar">
+              <div class="format-tools" aria-label="Resume formatting tools">
+                <button id="bulletBtn" class="secondary icon-button" type="button" title="Insert bullet point">• Bullet</button>
+              </div>
+              <button id="downloadTxtBtn" type="button">Download TXT</button>
+              <button id="downloadHtmlBtn" type="button">Download HTML</button>
+              <button id="printBtn" type="button">Download PDF</button>
+            </div>
+
+            <article class="resume template-classic" id="resumePreview">
+              <header>
+                <input id="name" class="resume-name" placeholder="Your Name">
+                <textarea id="contact" class="resume-contact" rows="2" placeholder="City, State | phone | email | LinkedIn"></textarea>
+              </header>
+
+              <section>
+                <h2>Professional Summary</h2>
+                <textarea id="summary" rows="5" placeholder="Upload a resume and click Convert."></textarea>
+              </section>
+
+              <section>
+                <h2>Core Skills</h2>
+                <textarea id="skills" rows="5" placeholder="ATS-friendly keyword list"></textarea>
+              </section>
+
+              <section>
+                <h2>Professional Experience</h2>
+                <textarea id="experience" rows="14" placeholder="Role | Company | Dates&#10;- Achievement with metric&#10;- Achievement with impact"></textarea>
+              </section>
+
+              <section>
+                <h2>Education</h2>
+                <textarea id="education" rows="6" placeholder="Degree | Institution | Year"></textarea>
+              </section>
+            </article>
+          </div>
+
+          <div class="tab-panel" id="sourcePanel">
+            <textarea id="rawText" class="raw-text" spellcheck="false" placeholder="Extracted PDF text appears here. You can edit it and click Convert again."></textarea>
+          </div>
+        </section>
+      </section>
+    </main>
+    <div class="site-signature" aria-label="Creator signature">-- by Kamesh Yennapoosa</div>
+  </body>
+</html>
